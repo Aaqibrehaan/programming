@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #payment-form {
+        max-width: 600px;
+        margin: 60px auto;
+        background: #f5f5f5;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      #payment-form h2 {
+        text-align: center;
+        color: #088178;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      .payment-options {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .payment-options button {
+        padding: 12px 20px;
+        margin: 10px;
+        background-color: #088178;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .payment-options button.active,
+      .payment-options button:hover {
+        background-color: #055e58;
+      }
+
+      .payment-details {
+        display: none;
+      }
+
+      .payment-details.active {
+        display: block;
+      }
+
+      .subbtn {
+        display: block;
+        width: 100%;
+        background-color: #088178;
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .subbtn:hover {
+        background-color: #055e58;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="payment-form">
+      <h2>Select Payment Method</h2>
+
+      <div class="payment-options">
+        <button type="button" class="pay-btn" data-method="card">
+          Debit/Credit Card
+        </button>
+        <button type="button" class="pay-btn" data-method="upi">UPI</button>
+        <button type="button" class="pay-btn" data-method="cod">
+          Cash on Delivery
+        </button>
+      </div>
+
+      <!-- Card Payment -->
+      <form id="card" class="payment-details">
+        <div class="form-group">
+          <label>Name on Card</label>
+          <input type="text" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input
+            type="text"
+            placeholder="XXXX-XXXX-XXXX-XXXX"
+            maxlength="16"
+            minlength="16"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label>Expiry Date</label>
+          <input type="month" min="2025-07" required />
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input
+            type="password"
+            placeholder="XXX"
+            maxlength="3"
+            minlength="3"
+            required
+          />
+        </div>
+        <button type="submit" class="subbtn">Proceed to Pay</button>
+      </form>
+
+      <!-- UPI Payment -->
+      <form id="upi" class="payment-details">
+        <div class="form-group">
+          <label>UPI ID</label>
+          <input type="text" placeholder="example@bank" required />
+        </div>
+        <button type="submit" class="subbtn">Proceed to Pay</button>
+      </form>
+
+      <!-- Cash on Delivery -->
+      <form id="cod" class="payment-details">
+        <p style="text-align: center">
+          You will pay in cash upon delivery of your items.
+        </p>
+        <button type="submit" class="subbtn">Proceed to Pay</button>
+      </form>
+    </section>
+
+    <script>
+      const buttons = document.querySelectorAll(".pay-btn");
+      const detailSections = document.querySelectorAll(".payment-details");
+      let selectedMethod = "";
+
+      // Toggle between payment methods
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          detailSections.forEach((sec) => sec.classList.remove("active"));
+
+          btn.classList.add("active");
+          selectedMethod = btn.dataset.method;
+          document.getElementById(selectedMethod).classList.add("active");
+        });
+      });
+
+      // Validation on submission
+      const a = document.getElementsByClassName("payment-details");
+      for (let i = 0; i < 3; i++) {
+        a[i].addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!selectedMethod) {
+            alert("Please select a payment method.");
+            return;
+          }
+
+          let isValid = true;
+
+          if (selectedMethod === "card") {
+            const cardFields = document.querySelectorAll("#card input");
+            cardFields.forEach((input) => {
+              if (input.value.trim() === "") {
+                isValid = false;
+              }
+            });
+          }
+
+          if (selectedMethod === "upi") {
+            const upiInput = document.querySelector("#upi input");
+            if (!upiInput.value.trim()) {
+              isValid = false;
+            }
+          }
+
+          if (isValid) {
+            alert("Payment submitted successfully!");
+            // Optionally redirect:
+            window.location.href = "index.html";
+          } else {
+            alert("Please fill in all required details.");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      body {
+        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .profile-card {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 600px;
+        overflow: visible;
+        animation: fadeIn 1s ease-out;
+        position: relative;
+      }
+
+      .cover-photo {
+        height: 280px;
+        background: linear-gradient(45deg, #4776e6, #8e54e9);
+        position: relative;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .profile-photo-container {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, 50%);
+        z-index: 2;
+      }
+
+      .profile-photo {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        object-fit: cover;
+        background: white;
+      }
+
+      .profile-info {
+        background: white;
+        padding: 90px 20px 20px;
+        text-align: center;
+        border-radius: 0 0 30px 30px;
+      }
+
+      h1 {
+        color: #2d3436;
+        font-size: 42px;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .location {
+        color: #636e72;
+        font-size: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .bio {
+        color: #2d3436;
+        line-height: 1.7;
+        margin-bottom: 40px;
+        padding: 0 40px;
+        font-size: 18px;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        margin-bottom: 30px;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #2d3436;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        color: #636e72;
+        font-size: 18px;
+      }
+
+      .interests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .interest {
+        background: #f0f2f5;
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: #2d3436;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      @media (max-width: 480px) {
+        .stats {
+          gap: 40px;
+        }
+
+        .bio {
+          padding: 0 20px;
+        }
+
+        h1 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="profile-card">
+      <div class="cover-photo">
+        <div class="profile-photo-container">
+          <img
+            src="https://img.freepik.com/premium-photo/face-portrait-casual-middleaged-man-white-square-background-generative-ai_741672-1331.jpg"
+            alt="Profile photo"
+            class="profile-photo"
+          />
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <h1>Alex Morgan</h1>
+        <div class="location">📍 San Francisco, CA</div>
+
+        <p class="bio">
+          Adventure seeker and coffee enthusiast. When I'm not coding or rock
+          climbing, you'll find me exploring hidden food spots or attempting to
+          teach my cat tricks. Looking for someone who can appreciate both dad
+          jokes and deep conversations.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">28</div>
+            <div class="stat-label">Age</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">5'9"</div>
+            <div class="stat-label">Height</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">🎓</div>
+            <div class="stat-label">Master's</div>
+          </div>
+        </div>
+        <div class="interests">
+          <span class="interest">🏃‍♂️ Fitness</span>
+          <span class="interest">☕ Coffee</span>
+          <span class="interest">🧗‍♂️ Rock Climbing</span>
+          <span class="interest">✈️ Travel</span>
+          <span class="interest">📚 Reading</span>
+          <span class="interest">🎸 Music</span>
+          <span class="interest">🐱 Cat Person</span>
+          <span class="interest">🍜 Foodie</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
